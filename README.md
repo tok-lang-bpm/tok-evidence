@@ -1,6 +1,6 @@
 # tok evidence
 
-Data, scripts and results of the study reported in *tok: a textual concrete syntax of BPMN and DMN for humans and AI agents* (Marek Deja, 2026), preprint [hal-05848142](https://hal.science/hal-05848142) and [arXiv:2611.07945](https://doi.org/10.48550/arXiv.2611.07945), and of the measurements added for *Process models as text: a plain-text notation of BPMN for screen readers, terminals and AI agents* (Marek Deja, 2026), in `results/uais/`. tok is a plain-text notation for BPMN 2.0.2 process models and DMN 1.5 decisions: https://github.com/tok-lang-bpm/tok.
+Data, scripts and results of the study reported in *tok: a textual concrete syntax of BPMN and DMN for humans and AI agents* (Marek Deja, 2026), preprint [hal-05848142](https://hal.science/hal-05848142) and [arXiv:2611.07945](https://doi.org/10.48550/arXiv.2611.07945), and of the measurements added for *Process models as text: a plain-text notation of BPMN for screen readers, terminals and AI agents* (Marek Deja, 2026), in `results/uais/`, and for *A notation for process knowledge: tok read through Ranganathan's canons and Goodman's notational systems* (Marek Deja, 2026), in `results/ko/`. tok is a plain-text notation for BPMN 2.0.2 process models and DMN 1.5 decisions: https://github.com/tok-lang-bpm/tok.
 
 Archived at Zenodo: https://doi.org/10.5281/zenodo.23881048 (all versions; version 1.0.0: 10.5281/zenodo.23881049; version 1.1.0: 10.5281/zenodo.24058705).
 
@@ -27,6 +27,26 @@ The folder `results/uais/` holds three measurements without a language model, on
 | `results/uais/S8b/` | the same speech and braille measures for the final models of the lean-skill agents of `S3i` (`TOKAGENT-C` against `XMLAGENT-C`, same language model and text, both valid; 258 pairs), and the count of agent-written BPMN XML files with a diagram (`scripts/s8b_agent_outputs.py`, `scripts/analyse_s8b.py`) | NVDA symbol table, release 2026.3 |
 
 The scripts write to `results/S7/`, `results/S8/` and `results/S8b/`; the release keeps their output under `results/uais/`. `S7` and `S8` read the variants of the models that `scripts/s1_prepare.py` writes to `results/S1/variants/`.
+
+## Measurements of the notation
+
+The folder `results/ko/S9/` holds one measurement without a language model, on the files of `S1`
+(1 167 models of the corpora N, V, R, C and D), with tok 1.0.4 (`scripts/s9_notation.py`). The script
+writes to `results/S9/`; the release keeps its output under `results/ko/S9/`.
+
+| Table | Measurement |
+|---|---|
+| `q1-*` | synonymy: six rewritings of the canonical text of every model (spacing, attribute order, quoting, flow position, declaration order, flow order) against the canonical text and the semantic model of the original |
+| `q2-*` | the release program of tok 1.0.4 and the Python reference implementation of the same release on the models of languages 0.1 and 0.3: diagnostics, canonical text, semantic BPMN |
+| `q3-*` | planes of the characters of every model: notation, spaces, identifiers, verbal, expressions, values, comments, layout |
+| `q4-*` | the layout file of the imported drawings: every coordinate changed by 1 to 9, the semantic model compared |
+| `q5-*` | hospitality in corpus N: a task inserted into a flow, a task turned into a sub-process; lines of the canonical text changed, identifiers lost, shapes moved in the automatic drawing |
+| `q6-*` | the keywords of tok 1.0 against the names of the BPMN and DMN elements, and the attribute keys of the engine |
+| `q7-*` | decision tables of N and D by hit policy, overlapping rules found by `tok check`, cases of an input grid evaluated by `tok eval` |
+
+`s9-summary.json` holds the counts of every step. The script needs the release program of tok 1.0.4 in
+`tools/bin/` (checksum in `environment/checksums.txt`) and the sources of tok at tag `v1.0.4` in a folder
+`tok` next to this one, for the Python reference implementation and the vocabulary of the engine.
 
 ## Language-model study
 
